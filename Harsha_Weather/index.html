@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#10151f">
+    <title>Harsha Weather</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="rail"><a class="logo" href="#" aria-label="Harsha Weather"><span class="logo-icon">☼</span><span
+                    class="logo-name">HW</span></a>
+            <nav><button class="active" data-target="overview" title="Overview">⌂</button><button data-target="hourly"
+                    title="Hourly">▤</button><button data-target="weekly" title="Forecast">▦</button><button
+                    data-target="details" title="Details">◉</button></nav>
+            <div class="rail-bottom"><button id="locate" title="Use my location">⌖</button><span
+                    class="rail-dot"></span></div>
+        </aside>
+        <main>
+            <header class="header">
+                <div class="heading">
+                    <div class="kicker">YOUR WEATHER, AT A GLANCE</div>
+                    <h1>Harsha Weather<span>.</span></h1>
+                </div>
+                <div class="controls">
+                    <form id="search"><span>⌕</span><input id="city" placeholder="Search city..."
+                            aria-label="Search city"><button aria-label="Search">↵</button></form><button class="unit"
+                        id="units">°C <i>/</i> °F</button><button class="refresh" id="refresh"
+                        aria-label="Refresh">↻</button>
+                </div>
+            </header>
+            <div class="location-bar">
+                <div class="pin">⌖</div>
+                <div class="location-copy"><strong id="place">Loading location…</strong><small id="localdate">Getting
+                        local time and date</small></div><span class="live"><i></i> LIVE</span>
+            </div>
+            <section class="dashboard" id="overview">
+                <article class="current panel">
+                    <div class="current-top">
+                        <div>
+                            <div class="eyebrow">CURRENT CONDITIONS</div>
+                            <div class="condition" id="condition">Loading weather…</div>
+                        </div>
+                        <div class="weather-icon" id="weatherIcon">⛅</div>
+                    </div>
+                    <div class="temp-row">
+                        <div class="temp" id="temp">--<sup>°</sup></div>
+                        <div class="temp-meta"><span>Feels like <b id="feels">--</b></span><span>H <b id="high">--</b>
+                                &nbsp; L <b id="low">--</b></span></div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="quick-stats">
+                        <div><span>Humidity</span><b id="humidity">--%</b></div>
+                        <div><span>Wind</span><b id="wind">--</b></div>
+                        <div><span>Sunset</span><b id="sunset">--</b></div>
+                    </div>
+                </article>
+                <article class="map-panel panel">
+                    <div class="panel-title">
+                        <div>
+                            <div class="eyebrow">LOCATION</div>
+                            <h2>Weather around you</h2>
+                        </div><span class="map-badge">LIVE DATA</span>
+                    </div>
+                    <div class="map-art">
+                        <div class="map-grid"></div>
+                        <div class="map-contour c1"></div>
+                        <div class="map-contour c2"></div>
+                        <div class="map-contour c3"></div>
+                        <div class="map-pin"><span></span></div>
+                        <div class="map-label" id="mapLabel">Your location</div>
+                        <div class="map-coords" id="coords">—</div>
+                        <div class="map-legend"><i></i> Your selected city</div>
+                    </div>
+                    <div class="map-foot"><span>◉ Coordinates</span><b id="coordText">—</b></div>
+                </article>
+                <article class="hourly panel" id="hourly">
+                    <div class="panel-title">
+                        <div>
+                            <div class="eyebrow">UP NEXT</div>
+                            <h2>Hourly forecast</h2>
+                        </div><button class="small-action" id="hourNext">Next 12h →</button>
+                    </div>
+                    <div class="hours" id="hours">
+                        <div class="loading">Loading hourly forecast…</div>
+                    </div>
+                </article>
+                <article class="weekly panel" id="weekly">
+                    <div class="panel-title">
+                        <div>
+                            <div class="eyebrow">PLAN AHEAD</div>
+                            <h2>7-day forecast</h2>
+                        </div><span class="subtle">THIS WEEK</span>
+                    </div>
+                    <div id="days" class="days">
+                        <div class="loading">Loading forecast…</div>
+                    </div>
+                </article>
+                <article class="insights panel" id="details">
+                    <div class="panel-title">
+                        <div>
+                            <div class="eyebrow">ATMOSPHERIC DETAILS</div>
+                            <h2>Today's highlights</h2>
+                        </div>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric"><span class="metric-symbol">☂</span><small>Precipitation</small><b
+                                id="rain">--%</b>
+                            <div class="bar"><i id="rainbar"></i></div>
+                        </div>
+                        <div class="metric"><span class="metric-symbol">≋</span><small>UV index</small><b id="uv">--</b>
+                            <div class="bar"><i id="uvbar"></i></div>
+                        </div>
+                        <div class="metric"><span class="metric-symbol">◉</span><small>Wind direction</small><b
+                                id="direction">--</b>
+                            <div class="bar"><i id="windbar"></i></div>
+                        </div>
+                        <div class="metric"><span class="metric-symbol">◌</span><small>Daylight</small><b
+                                id="daylight">--</b>
+                            <div class="bar"><i style="width:72%"></i></div>
+                        </div>
+                    </div>
+                    <div class="advice"><span>✦</span>
+                        <div><small>WEATHER NOTE</small><b id="advice">Preparing your local outlook…</b></div>
+                    </div>
+                </article>
+            </section>
+            <footer><span>Harsha Weather · Personal weather dashboard</span><span>Live forecasts by <a
+                        href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+        </main>
+    </div>
+    <div id="toast" role="status"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
